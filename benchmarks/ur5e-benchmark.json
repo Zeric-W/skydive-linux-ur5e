@@ -1,0 +1,12 @@
+{
+  "engine": "MuJoCo 3.11.0",
+  "pixels": [
+    1280,
+    800
+  ],
+  "renderer": "studio",
+  "mode": "quality",
+  "frames": 125,
+  "mean_fps": 32.7,
+  "p95_ms": 32.69
+}

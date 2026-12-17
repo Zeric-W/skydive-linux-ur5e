@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GripLab · 首局落点复盘</title>
+<style>
+*{box-sizing:border-box}body{background:#0b151e;color:#edf4fa;margin:0;font:16px/1.65 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:28px 24px 50px}header,nav,.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;color:#8cadc1;font:14px monospace}b,a{color:#65e2bd}h1{margin:22px 0 5px;font-size:clamp(21px,3.2vw,32px)}h2{font-size:18px;margin:20px 0 8px}p{color:#bacdda;margin:8px 0}button{cursor:pointer;color:#c8d9e5;font:inherit;font-size:14px;border:1px solid #395268;border-radius:8px;padding:8px 14px;background:#192c3a}button[aria-pressed=true]{background:#70e5c1;color:#09251f;border-color:transparent;font-weight:700}nav{margin:20px 0 12px}section{background:#101f2c;border:1px solid #253c50;border-radius:14px;padding:16px 20px}.plots{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}.label{font-size:14px;color:#a8bed0;margin:6px 0 4px}svg{width:100%;display:block}#out{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}.legend{gap:24px;font-size:14px;margin:8px 0 0;color:#aac4d7}.legend span:before{content:'';display:inline-block;width:12px;height:10px;background:var(--swatch);margin-right:7px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:7px 10px;border-bottom:1px solid #263848}td{color:#c2d3e0}th{color:#e8f3fa}.note{font-size:14px;color:#98b4c7}video{width:100%;border-radius:8px;margin:10px 0}a{margin-right:12px}@media(max-width:680px){main{padding:15px 12px}section{padding:14px}.plots{grid-template-columns:1fr}table{font-size:13px}td,th{padding:6px 3px}}
+</style>
+<main>
+<header><b>GripLab　/　UR5e</b><span>2026-12-17　14:52:08　·　8d5a</span></header>
+<h1>工件已落稳，最远一角越界 0.621 mm</h1>
+<p>这处偏差在主相机画面的桌面平面上只占约 0.33 个像素。评分要求工件整体位于绿色目标区，超出任意一边都无法开始成功计时。</p>
+<nav><button aria-pressed="true">本局重建</button><button aria-pressed="false">对照一　Shift + D</button><button aria-pressed="false">对照二　Shift + D 和 Shift + W</button></nav>
+<section>
+<div id="out" aria-live="polite"></div>
+<div class="plots">
+<div><div class="label">整体落点 · 旋转至目标框水平</div>
+<svg viewBox="-86 -45 172 90" role="img" aria-label="目标框与工件在桌面的投影">
+<rect x="-77" y="-37" width="154" height="74" fill="#104538" stroke="#65e2bd" stroke-width=".55"/>
+<path d="M-77 0H77 M0 -37V37" stroke="#41766b" stroke-width=".35" stroke-dasharray="2 2"/>
+<polygon id="part" fill="#fa973f" fill-opacity=".91"/>
+<path d="M-77 37H77" stroke="#65e2bd" stroke-width=".42"/>
+<rect id="focus" x="-72" y="34.4" width="6.6" height="5" fill="none" stroke="white" stroke-width=".55"/>
+<text x="-71" y="-28" fill="#94ead0" font-size="5.2">判定区　154 × 74 mm</text>
+<text id="partLabel" x="-10" y="18" text-anchor="middle" fill="#321b13" font-size="5.5">工件　120 × 42 mm</text>
+</svg></div>
+<div><div class="label">局部放大 · 白框内的边角</div>
+<svg viewBox="0 0 330 250" role="img" aria-label="放大后显示角点相对判定线的位置">
+<rect width="330" height="130" fill="#104538"/>
+<polygon id="zoom" fill="#fa973f"/>
+<path d="M0 130H330" stroke="#65e2bd" stroke-width="2"/>
+<path d="M0 80H22 M0 180H22" stroke="#98b4c7"/>
+<g font-size="12" fill="#c5d9e9"><text x="5" y="72">内 1 mm</text><text x="5" y="199">外 1 mm</text><text x="5" y="123" fill="#80f2cb">判定线</text></g>
+<circle id="corner" r="5.5" stroke="white" stroke-width="2"/>
+<path id="leader" stroke="white" fill="none" stroke-width="1.5"/>
+<text id="mm" x="317" y="228" text-anchor="end" fill="white" font-size="17"></text>
+</svg></div></div>
+<div class="legend"><span style="--swatch:#65e2bd">判定边界</span><span style="--swatch:#fa973f">工件实体</span></div>
+<p id="desc" class="note"></p></section>
+<h2>原局评分复核</h2>
+<table><tr><th>条件</th><th>要求</th><th>原局观测与复算</th></tr>
+<tr><td>夹起工件</td><td>中心高度超过 85 mm</td><td>采样最高 105.67 mm</td></tr>
+<tr><td>低位释放</td><td>中心低于 46 mm</td><td>松爪指令采样 24.66 mm</td></tr>
+<tr><td>夹爪开度</td><td>大于 70 mm</td><td>94.00 mm</td></tr>
+<tr><td>偏航误差</td><td>不超过 7.5°</td><td>0.0365°</td></tr>
+<tr><td>完全入框</td><td>工件离目标短轴中心最远不超过 37 mm</td><td style="color:#ff9b87">37.621 mm</td></tr>
+<tr><td>全部条件持续满足</td><td>至少 0.45 秒</td><td>0 秒，其余条件满足 1.04 秒</td></tr></table>
+<p>末次采样时，工件沿目标框短轴偏离中心 16.583 mm。加上工件在该方向的投影半宽 21.038 mm，最远为 37.621 mm。长轴方向仍有 7.071 mm 余量。</p>
+<h2>MuJoCo 离线重建</h2>
+<p class="note">原始文件保存了 57 个事件采样点，没有屏幕录像。按目标变化推断 55 次操作与按键时序，重建中所有采样点的目标位姿、夹爪开度、工件位置与偏航均与原日志一致。片段截止末条记录，未推测之后的动作。两组对照仅用于验证判定边界。</p>
+<video controls preload="metadata" src="reconstruction.mp4#t=46"></video>
+<p><a href="../task.jsonl">原始事件</a><a href="../result.json">原始结果</a><a href="check.json">复算数据</a><a href="reconstruct.py">复算脚本</a></p>
+</main>
+<script>
+const cases=[{"t": 53.27916666666667, "center_mm": [-9.915444410871, -16.582845237519248, -0.036979300099850704], "rotation": [[0.9999997970392639, -0.0006371196347093575, 1.4365807374946914e-14], [0.0006371196347093376, 0.9999997970392639, -2.3019678020044363e-11], [3.004843920039391e-16, 2.301968250069154e-11, 0.9999999999999989]], "half_mm": [60.01336733468509, 21.038222916482596, 25.000000000483404], "clearance_mm": [7.0711882544439035, -0.6210681540018435], "corners": [[-69.9020527208983, -37.62106815285085], [-69.90205272089757, -37.62106815400185], [-69.92881174555609, 4.378923322798226], [-69.92881174555536, 4.378923321647239], [50.09792292381337, -37.54461379668574], [50.097922923814096, -37.54461379783672], [50.07116389915558, 4.455377678963348], [50.0711638991563, 4.455377677812361]], "released_low": true, "opening_mm": 94.0000090098376, "up": 0.9999999999999989, "angle_error_deg": 0.036504268583399835, "inside": false, "success": false, "other_ok": true}, {"t": 53.27916666666667, "center_mm": [-9.206519224150739, -15.876024730175187, -0.03697930009979519], "rotation": [[0.9999997971309138, -0.0006369757702036578, 1.4795311694063452e-14], [0.0006369757702036628, 0.9999997971309138, -2.2936327048377348e-11], [-1.8542410527129224e-16, 2.293633181956069e-11, 1.0000000000000002]], "half_mm": [60.01336431902948, 21.038214286534817, 25.00000000048168], "clearance_mm": [7.780116456819783, 0.08576098328999393], "corners": [[-69.19313056083166, -36.91423901556319], [-69.19313056083092, -36.914239016710006], [-69.21988354318022, 5.085752463935188], [-69.21988354317948, 5.085752462788372], [50.806845094878, -36.83780192313875], [50.80684509487874, -36.837801924285564], [50.780092112529445, 5.16218955635963], [50.780092112530184, 5.162189555212814]], "released_low": true, "opening_mm": 94.00000897077929, "up": 1.0000000000000002, "angle_error_deg": 0.036496025752740024, "inside": true, "success": true, "other_ok": true}, {"t": 53.27916666666667, "center_mm": [-9.912534948095603, -15.144194133058155, -0.03697930009980907], "rotation": [[0.9999997940744519, -0.0006417562253239987, 2.6946590479944243e-14], [0.0006417562253240084, 0.999999794074452, -4.174665117433403e-11], [-1.5541165339725196e-16, 4.174665987077422e-11, 0.9999999999999997]], "half_mm": [60.013464525199595, 21.0385010501266, 25.000000000876682], "clearance_mm": [7.074000526704808, 0.8173048168152413], "corners": [[-69.89904571183159, -36.18269518109742], [-69.89904571183024, -36.182695183184755], [-69.92599947329519, 5.817296170029563], [-69.92599947329384, 5.81729616794223], [50.10092957710264, -36.10568443405854], [50.10092957710399, -36.10568443614587], [50.07397581563903, 5.894306917068446], [50.07397581564038, 5.894306914981113]], "released_low": true, "opening_mm": 94.00000899650901, "up": 0.9999999999999997, "angle_error_deg": 0.036769925711269025, "inside": true, "success": true, "other_ok": true}];
+const el=id=>document.getElementById(id);
+const buttons=Array.from(document.querySelectorAll('button'));
+function show(i){
+ const r=cases[i],c=r.corners.filter((_,n)=>n%2===0),vs=[c[0],c[1],c[3],c[2]],x=(c[0][0]+72)*50,y=(-c[0][1]-34.4)*50;
+ const gap=r.clearance_mm[1], status=(gap<0?'越界 ':'余量 ')+Math.abs(gap).toFixed(3)+' mm';
+ el('out').textContent=(r.success?'通过　':'未通过　')+status;
+ el('out').style.color=r.success?'#65e2bd':'#ff9b87';
+ el('part').setAttribute('points',vs.map(([x,y])=>x+','+(-y)).join(' '));
+ el('zoom').setAttribute('points',vs.map(([x,y])=>(x+72)*50+','+(-y-34.4)*50).join(' '));
+ el('corner').setAttribute('cx',x); el('corner').setAttribute('cy',y); el('corner').setAttribute('fill',r.success?'#15664e':'#c52520');
+ el('leader').setAttribute('d','M'+(x+5)+' '+(y+5)+'L192 222H205');
+ el('mm').textContent=status;
+ el('desc').textContent=['按原操作重建，未调整任何评分阈值。','仅在最后一次下降前，沿工作台向右多移 1 mm。','仅在最后一次下降前，沿工作台向右和向远处各多移 1 mm。'][i];
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+</script></html>

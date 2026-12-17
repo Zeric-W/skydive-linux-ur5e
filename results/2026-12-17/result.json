@@ -1,0 +1,12 @@
+{
+  "mode": "live",
+  "connected": true,
+  "batches": 62,
+  "input_errors": 0,
+  "placed": false,
+  "passed": false,
+  "client_exit_before_cleanup": 0,
+  "actions": 55,
+  "lifted": true,
+  "error": "仿真已收到操作，尚未完成放置"
+}
