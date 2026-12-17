@@ -1,0 +1,21 @@
+# Local runs, downloads and session data
+/runs/
+/artifacts/
+Freefall-*.AppImage
+.freefall-download.*
+*.zip
+*.log
+*.xauth
+.env
+.env.*
+.aws/
+.codex/
+.agents/
+
+# Python and editors
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.idea/
+.vscode/
